@@ -1,0 +1,10 @@
+apache-airflow==3.4.0
+apache-airflow-providers-amazon==9.41.0
+boto3==1.43.117
+numpy==2.4.6
+pandas==3.1.0
+pyarrow==25.0.1
+requests==2.34.2
+urllib3==2.8.0
+pytest==9.1.1
+ruff>=0.13.1,<1.0

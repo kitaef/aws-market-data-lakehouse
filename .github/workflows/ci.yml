@@ -1,0 +1,22 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - run: python -m pip install --upgrade pip
+      - run: pip install -r requirements.txt ruff
+      - run: ruff check .
+      - run: ruff check airflow/dags --select AIR301,AIR302
+      - run: python -m compileall -q src airflow/dags tests
+      - run: python -c "from airflow.models import DagBag; bag = DagBag(dag_folder='airflow/dags'); assert not bag.import_errors, bag.import_errors; assert 'market_data_etl' in bag.dag_ids"
+      - run: pytest -q
