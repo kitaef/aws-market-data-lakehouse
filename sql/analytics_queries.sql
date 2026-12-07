@@ -5,9 +5,9 @@ SELECT
     rate,
     rate_date
 FROM market_data.fx_rates
-WHERE year = '2024'
-  AND month = '01'
-  AND day = '15'
+WHERE year = '2026'
+  AND month = '12'
+  AND day = '07'
 ORDER BY target_currency;
 
 -- 2. Seven-day moving average and day-over-day percentage change

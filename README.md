@@ -133,6 +133,8 @@ Example:
 ```sql
 SELECT target_currency, rate, rate_date
 FROM market_data.fx_rates
-WHERE year = '2024' AND month = '01' AND day = '15'
+WHERE year = '2026' AND month = '12' AND day = '07'
 ORDER BY target_currency;
 ```
+
+The local MinIO snapshot currently contains the `2026-12-07` partition (29 currency rates). The volatility query needs at least two daily observations per currency, so it returns no rows until more history is loaded.
